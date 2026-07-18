@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test status and repair logic
+        run: bash tests/test_status.sh
+      - name: Test app build
+        run: sh tests/test_build.sh
+      - name: Check shell syntax
+        run: sh -n bluetooth_audio_status.sh build_app.sh tests/test_status.sh tests/test_build.sh
